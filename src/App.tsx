@@ -19,12 +19,12 @@ function AppContent() {
   const { addProductToCart, cartCount } = useCart();
 
   const [darkMode, setDarkMode] = useState<boolean>(() => {
-    return localStorage.getItem('hydra_dark') === 'true';
+    try { return localStorage.getItem('hydra_dark') === 'true'; } catch { return false; }
   });
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', darkMode);
-    localStorage.setItem('hydra_dark', String(darkMode));
+    try { localStorage.setItem('hydra_dark', String(darkMode)); } catch { /* Storage may be unavailable. */ }
   }, [darkMode]);
 
   const handleAddToCart = (product: StoreProduct) => {

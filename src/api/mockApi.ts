@@ -70,16 +70,27 @@ export const storeProducts: StoreProduct[] = [
 ];
 
 export async function fetchProducts(): Promise<StoreProduct[]> {
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), 5000);
   try {
-    const response = await fetch(PRODUCTS_API_URL);
-    if (!response.ok) {
-      throw new Error("Failed to load products from MockAPI");
+    const response = await fetch(PRODUCTS_API_URL, { signal: controller.signal });
+    if (!response.ok) throw new Error("Failed to load products");
+    const data: unknown = await response.json();
+    if (Array.isArray(data)) {
+      const valid = data.filter((item): item is StoreProduct =>
+        item !== null && typeof item === "object" &&
+        typeof item.id === "string" && typeof item.name === "string" &&
+        typeof item.category === "string" && typeof item.description === "string" &&
+        typeof item.price === "number" && typeof item.image === "string"
+      );
+      if (valid.length) return valid;
     }
-    const data: StoreProduct[] = await response.json();
-    return Array.isArray(data) && data.length > 0 ? data : storeProducts;
   } catch {
-    return storeProducts.map((product) => ({ ...product }));
+    // Use the bundled catalog when the service is unavailable.
+  } finally {
+    window.clearTimeout(timeout);
   }
+  return storeProducts.map((product) => ({ ...product }));
 }
 
 export async function getStoreProducts(): Promise<StoreProduct[]> {
