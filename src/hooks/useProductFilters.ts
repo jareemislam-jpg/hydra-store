@@ -9,10 +9,10 @@ export const categories = [
   'Wearables',
 ] as const;
 
-export type ProductCategory = (typeof categories)[number];
+export type ProductFilterCategory = (typeof categories)[number];
 
 export function useProductFilters(products: Product[], isOffersOnly: boolean) {
-  const [selectedCategory, setSelectedCategory] = useState<ProductCategory>('All Products');
+  const [selectedCategory, setSelectedCategory] = useState<ProductFilterCategory>('All Products');
   const [searchQuery, setSearchQuery] = useState('');
 
   const filteredProducts = useMemo(() => {

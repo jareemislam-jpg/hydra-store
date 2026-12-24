@@ -8,4 +8,5 @@ export interface Product {
   oldPrice?: number;
   image: string;
   description: string;
+  rating?: number;
 }

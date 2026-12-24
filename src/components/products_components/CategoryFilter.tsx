@@ -1,7 +1,9 @@
+import type { ProductFilterCategory } from '../../hooks/useProductFilters';
+
 interface CategoryFilterProps {
-  categories: string[];
-  selectedCategory: string;
-  onSelectCategory: (category: string) => void;
+  categories: readonly ProductFilterCategory[];
+  selectedCategory: ProductFilterCategory;
+  onSelectCategory: (category: ProductFilterCategory) => void;
 }
 
 export default function CategoryFilter({
